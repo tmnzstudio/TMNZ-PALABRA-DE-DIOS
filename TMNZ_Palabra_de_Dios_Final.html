@@ -16,4 +16,32 @@ form.onsubmit=async e=>{e.preventDefault();if(busy)return;const name=document.qu
 
 const donationLink = 'https://buy.stripe.com/fZucMX44vf0U6bu90y8IU00'; // Pegar aquí el enlace público de Stripe Payment Links.
 document.getElementById('donate').onclick=()=>{if(!donationLink){document.getElementById('donationStatus').textContent='Las donaciones todavía no están activadas. Gracias por tu apoyo.';return;}window.location.href=donationLink;};
-</script></body></html>
+</script>
+<script>
+window.addEventListener('DOMContentLoaded',function(){
+ function activar(){
+  if(window.gtag)return;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){window.dataLayer.push(arguments);};
+  gtag('js',new Date());
+  gtag('config','G-XDZB01VP19',{allow_google_signals:false,allow_ad_personalization_signals:false});
+  const s=document.createElement('script');
+  s.async=true;
+  s.src='https://www.googletagmanager.com/gtag/js?id=G-XDZB01VP19';
+  document.head.appendChild(s);
+ }
+ const b=document.createElement('button');
+ b.textContent='Privacidad';
+ b.style.cssText='position:fixed;bottom:8px;right:8px;z-index:9999;padding:8px;border-radius:10px;background:#222;color:white';
+ b.onclick=function(){
+  const aceptar=confirm('¿Permites Google Analytics para medir las visitas?');
+  localStorage.setItem('tmnz_analytics',aceptar?'si':'no');
+  if(aceptar){activar();}else{window['ga-disable-G-XDZB01VP19']=true;location.reload();}
+ };
+ document.body.appendChild(b);
+ if(localStorage.getItem('tmnz_analytics')==='si'){activar();}
+ if(!localStorage.getItem('tmnz_analytics')){b.click();}
+});
+</script>
+</body>
+</html>
